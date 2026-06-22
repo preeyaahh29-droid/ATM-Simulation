@@ -32,7 +32,7 @@ public class ATM{
                     System.out.println("Updated Balance: $"+Balance);
                     break;
                 case 3:
-                    System.out.print("Enter Amount to Withdraw:$");
+                    System.out.print("enter Amount to Withdraw:$");
                     Amount=s.nextDouble();
                     if(Amount<=Balance){
                         Balance-=Amount;
