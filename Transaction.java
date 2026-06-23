@@ -1,30 +1,35 @@
 import java.time.LocalDateTime;
 
 public class Transaction {
+
+    private String transactionId;
+    private String accountNumber;
     private String type;
     private double amount;
-    private LocalDateTime dateTime;
+    private String status;
+    private LocalDateTime timestamp;
 
-    public Transaction(String type, double amount) {
+    public Transaction(String transactionId,
+                       String accountNumber,
+                       String type,
+                       double amount,
+                       String status) {
+
+        this.transactionId = transactionId;
+        this.accountNumber = accountNumber;
         this.type = type;
         this.amount = amount;
-        this.dateTime = LocalDateTime.now();
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public double getAmount() {
-        return amount;
-    }
-
-    public LocalDateTime getDateTime() {
-        return dateTime;
+        this.status = status;
+        this.timestamp = LocalDateTime.now();
     }
 
     @Override
     public String toString() {
-        return type + " ₹" + amount + " | " + dateTime;
+        return transactionId + " | "
+                + accountNumber + " | "
+                + type + " | ₹"
+                + amount + " | "
+                + status + " | "
+                + timestamp;
     }
 }
